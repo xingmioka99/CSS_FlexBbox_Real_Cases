@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML 2023 C</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        
+        .body{
+            background-color: rgb(43, 88, 126);
+            padding: 20px;
+            height: 30vh;
+            width: 700px;
+            border-radius: 10px;
+            margin-top: 20px;
+            color: white;
+            position: relative;
+            margin: 50px auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav-bar{
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            display: flex;
+            padding: 10px 20px;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+        }
+        .nav-left{
+            display: flex;
+            align-items: center;
+        }
+        .text{
+            font-size: 20px;
+            margin-left: 40px;
+        }
+        .menu{
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            height: 25px;
+            width: 30px;
+            margin-right: 10px;
+        }
+        .menu-line {
+            width: 25px;
+            height: 3px;
+            background-color: black;
+            margin: 4px 0;
+        }
+        .nav-center{
+            display: flex;
+            gap: 30px;
+            font-size: 15px;
+        }
+        .stream{
+            text-decoration: underline;
+            font-weight: bold;
+            color: rgb(70, 185, 224);
+        }
+        .nav-right{
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .big-display{
+            font-size: 40px;
+            font-weight: bold;
+        }
+        .top-right-box{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid white;
+            font-size: 12px;
+            border-radius: 5px;
+            padding: 5px 10px;
+            cursor: pointer;
+            background-color: aliceblue;
+            color: rgb(21, 98, 186);
+        }
+        .content-container {
+            display: flex;
+            width: 700px;
+            margin: 20px auto;
+            gap: 20px;
+        }
+        .left-column {
+            width: 250px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .right-column {
+            flex: 1;
+            min-height: 200px;
+        }
+        
+        /* Card styles */
+        .sidebar-card {
+            background-color: white;
+            border: 1px solid #dadce0;
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .card-title {
+            font-size: 16px;
+            font-weight: 500;
+            color: #202124;
+        }
+        
+        .more-options {
+            cursor: pointer;
+            color: #5f6368;
+            font-size: 20px;
+        }
+        
+        .meet-btn {
+            background-color: #f8f9fa;
+            border: 1px solid #dadce0;
+            border-radius: 4px;
+            padding: 8px 12px;
+            cursor: pointer;
+            text-align: center;
+            font-size: 14px;
+            margin-bottom: 10px;
+            width: 100%;
+        }
+        
+        .class-code {
+            font-size: 20px;
+            font-weight: 500;
+            color: #4285f4;
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .upcoming-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #dadce0;
+            cursor: pointer;
+        }
+        
+        .upcoming-item:last-child {
+            border-bottom: none;
+        }
+        
+        .upcoming-title {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 3px;
+        }
+        
+        .upcoming-date {
+            font-size: 12px;
+            color: #5f6368;
+        }
+        
+        .view-all {
+            color: #4285f4;
+            font-size: 14px;
+            cursor: pointer;
+            text-align: center;
+            padding: 10px 0;
+        }
+        
+        /* Right column - Announcements and Assignments */
+        .announcement-card {
+            background-color: white;
+            border: 1px solid #dadce0;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .announcement-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #202124;
+            margin-right: 10px;
+        }
+        
+        .announcement-text {
+            font-size: 15px;
+            color: #202124;
+            flex: 1;
+        }
+        
+        .more-actions {
+            cursor: pointer;
+            color: #5f6368;
+            font-size: 20px;
+        }
+        
+        .assignment-item {
+            background-color: white;
+            border: 1px solid #dadce0;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+        }
+        
+        .assignment-icon {
+            width: 32px;
+            height: 32px;
+            background-color: #4285f4;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+        }
+        
+        .assignment-content {
+            flex: 1;
+        }
+        
+        .assignment-title {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .assignment-user {
+            font-size: 12px;
+            color: #5f6368;
+        }
+        
+        .announce-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #dadce0;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #5f6368;
+            background-color: #f8f9fa;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav-bar">
+            <div class="nav-left">
+                <div class="menu">
+                    <div class="menu-line"></div>
+                    <div class="menu-line"></div>
+                    <div class="menu-line"></div>
+                </div>
+                <div class="text">HTML 2023 C</div>
+            </div>
+            <div class="nav-center">
+                <div class="stream">Stream</div>
+                <div class="classwork">Classwork</div>
+                <div class="people">People</div>
+                <div class="grade">Grades</div>
+            </div>
+            <div class="nav-right">
+                <div class="setting">Setting</div>
+                <button class="btn-primary">New</button>
+                <div class="icon-button">🔔</div>
+            </div>
+        </div>       
+    </div>
+    
+    <div class="body">
+        <div class="big-display">HTML 2023 C</div>
+        <div class="top-right-box">Customize</div>
+    </div>
+    
+    <div class="content-container">
+        <div class="left-column">
+            <!-- Meet Card -->
+            <div class="sidebar-card">
+                <div class="card-header">
+                    <div style="display: flex; align-items: center; gap: 5px;">
+                        <span>🎥</span>
+                        <div class="card-title">Meet</div>
+                    </div>
+                    <div class="more-options">⋮</div>
+                </div>
+                <div class="meet-btn">Generate link</div>
+            </div>
+            
+            <!-- Class Code Card -->
+            <div class="sidebar-card">
+                <div class="card-header">
+                    <div class="card-title">Class code</div>
+                    <div class="more-options">⋮</div>
+                </div>
+                <div class="class-code">ai2pvt3</div>
+            </div>
+            
+            <!-- Upcoming Card -->
+            <div class="sidebar-card">
+                <div class="card-header">
+                    <div class="card-title">Upcoming</div>
+                    <div class="more-options">⋮</div>
+                </div>
+                <div class="upcoming-item">
+                    <div class="upcoming-title">Due tomorrow</div>
+                    <div class="upcoming-date">11:59 PM - C3-S6-PRACTICE-FLEXBOX</div>
+                </div>
+                <div class="upcoming-item">
+                    <div class="upcoming-title">Due Wednesday</div>
+                    <div class="upcoming-date">11:59 PM - C3-S6-ASSIGNMENT</div>
+                </div>
+                <div class="view-all">View all</div>
+            </div>
+        </div>
+        <div class="right-column">
+            <!-- Announcement Card -->
+            <div class="announcement-card">
+                <div class="announcement-header">
+                    <div style="display: flex; align-items: center;">
+                        <div class="user-avatar">X</div>
+                        <div class="announcement-text">Announce something to the class</div>
+                    </div>
+                    <div class="more-actions">⋮</div>
+                </div>
+                <input type="text" class="announce-input" placeholder="Type your announcement here...">
+            </div>
+            
+            <!-- Assignment Items -->
+            <div class="assignment-item">
+                <div class="assignment-icon">A</div>
+                <div class="assignment-content">
+                    <div class="assignment-title">Mengheang Pho posted a new assignment: C3-S6-ASSIGNMENT(FLEXBOX)</div>
+                    <div class="assignment-user">Jul 8</div>
+                </div>
+                <div class="more-actions">⋮</div>
+            </div>
+            
+            <div class="assignment-item">
+                <div class="assignment-icon">A</div>
+                <div class="assignment-content">
+                    <div class="assignment-title">Mengheang Pho posted a new assignment: C3-S6-PRACTICE(FLEXBOX)</div>
+                    <div class="assignment-user">Jul 8 (Edited Jul 8)</div>
+                </div>
+                <div class="more-actions">⋮</div>
+            </div>
+            
+            <div class="assignment-item">
+                <div class="assignment-icon">A</div>
+                <div class="assignment-content">
+                    <div class="assignment-title">Jeanne Peyssard posted a new assignment: C3-S4-PRACTICE-FLEXBOX</div>
+                    <div class="assignment-user">Jun 29 (Edited Jun 30)</div>
+                </div>
+                <div class="more-actions">⋮</div>
+            </div>
+            
+            <div class="assignment-item">
+                <div class="assignment-icon">A</div>
+                <div class="assignment-content">
+                    <div class="assignment-title">Jeanne Peyssard posted a new assignment: C3-S3-Flexbox game</div>
+                    <div class="assignment-user">Jun 22</div>
+                </div>
+                <div class="more-actions">⋮</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
